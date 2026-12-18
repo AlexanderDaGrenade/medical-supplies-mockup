@@ -1,0 +1,126 @@
+/* Colours follow the needle-hub colour code used on real syringes. --hub changes with the selected gauge. */
+:root{--bg:#f3f6f8;--panel:#fff;--ink:#12252f;--soft:#4b616d;--line:#c9d5dc;--blue:#0b5fa8;--blue-d:#084a84;--orange:#e8732a;--fluid:#cfe6f5;--deep:#0d3048;--hub:#1673c4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,Arial,sans-serif;overflow-x:hidden}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2{font-stretch:118%;font-weight:650;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,4.9rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+h3{font-size:1.3rem;font-weight:650;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:9}
+.mock{background:var(--ink);color:#fff;text-align:center;font-size:.875rem;padding:8px 20px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;text-decoration:none;font-size:1.12rem;line-height:1.2}
+.brand svg{width:34px;flex:none}.b1{fill:var(--blue)}.b2{stroke:#fff;stroke-width:4}
+.brand-sub{font-weight:450;color:var(--soft)}
+nav{display:flex;align-items:center;gap:28px}
+nav a:not(.btn){text-decoration:none;padding:8px 0}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:14px 22px;font:600 1rem/1.2 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--blue-d)}.btn.small{padding:11px 17px}
+.link{font-weight:600;text-underline-offset:5px;padding:12px 0}
+
+.hero{padding:clamp(36px,6vw,76px) 0 56px}
+.hero-text{display:grid;grid-template-columns:1.55fr 1fr;gap:28px 64px;align-items:end}
+.hero-text p{font-size:1.15rem;max-width:34em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:22px}
+.syringe-stage{margin:clamp(36px,5vw,64px) 0 26px;overflow:hidden}
+#syringe{display:block;width:100%;max-width:1440px;margin:auto}
+.plastic{fill:#fff;stroke:#8fa6b3;stroke-width:2}
+.rod{fill:#e3ebef;stroke:#8fa6b3;stroke-width:2}.rodline{stroke:#b4c5ce;stroke-width:2}
+.rubber{fill:var(--ink)}
+.barrel{fill:#ffffff8c;stroke:#6f8998;stroke-width:2.5}
+.fluid{fill:var(--fluid)}
+.tick{stroke:var(--ink);stroke-width:2;fill:none}
+.hub{fill:var(--hub);transition:fill .25s}.hub2{fill:var(--orange)}
+.hubline{stroke:#ffffff80;stroke-width:2}
+.needle{stroke:#70838e;stroke-width:6;transition:stroke-width .25s}.needle.thin{stroke-width:2.5}
+#syringe .barrel{fill:#ffffff1f}
+#syringe text{font:600 17px Archivo,Arial,sans-serif;fill:var(--ink);text-anchor:middle}
+.gauges{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap}
+#gauge-btns{display:flex;flex-wrap:wrap;gap:8px}
+#gauge-btns button{display:flex;align-items:center;gap:8px;min-height:44px;background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:0 13px;font:600 .95rem Archivo,Arial,sans-serif;color:var(--ink);cursor:pointer}
+#gauge-btns button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+#gauge-btns button:hover{border-color:var(--soft)}#gauge-btns [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+.products{padding:72px 0 88px}
+.lead{margin-top:12px;color:var(--soft);max-width:40em}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;background:var(--panel);border-radius:14px;overflow:hidden}
+.shelf article{display:flex;flex-direction:column}
+.shelf article+article{border-left:1px solid var(--line)}
+.shelf svg{width:100%;height:270px;padding:34px 20px 0;border-bottom:7px solid var(--deep);background:#e6eef3;--hub:#1673c4}
+.shelf .line{stroke:#6f8998;stroke-width:3;fill:none}.label{fill:#fff;stroke:#9fb3be;stroke-width:1.5}
+.shelf article>div{padding:24px 24px 28px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.shelf p{margin-top:8px}.sizes{color:var(--soft);font-size:.95rem;margin-bottom:22px}
+.shelf button{margin-top:auto;min-height:44px;background:none;border:1.5px solid var(--blue);color:var(--blue);border-radius:8px;padding:0 16px;font:600 .97rem Archivo,Arial,sans-serif;cursor:pointer}
+.shelf button:hover{background:#e9f2fa}.shelf button[aria-pressed=true]{background:var(--blue);color:#fff}
+
+.hospitals{background:var(--deep);color:#fff;padding:80px 0}
+.hospitals .wrap{display:grid;grid-template-columns:1fr 1.55fr;gap:32px 64px}
+.hospitals ul{list-style:none}
+.hospitals li{font-size:clamp(1.35rem,2.8vw,2.1rem);font-weight:550;line-height:1.2;padding:18px 0;border-bottom:1px solid #ffffff38}
+.hospitals li:first-child{padding-top:4px}
+
+.how{padding:88px 0}
+.how ol{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:44px;list-style:none;counter-reset:s}
+.how li{counter-increment:s;border-top:14px solid transparent;border-image:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 14px) 14;padding-top:18px}
+.how h3::before{content:counter(s) ". "}
+.how li p{margin-top:8px;color:var(--soft)}
+
+.areas{background:#dfeaf1;padding:72px 0}
+.areas-in{display:grid;grid-template-columns:1fr 1.15fr;gap:32px 64px;align-items:center}
+.areas p{margin-top:16px;font-size:1.1rem;max-width:30em}
+.areas svg{width:100%}.route{fill:none;stroke:var(--blue);stroke-width:5}
+.stop{fill:#fff;stroke:var(--blue);stroke-width:6}
+.areas text{font:650 25px Archivo,Arial,sans-serif;fill:var(--ink)}
+
+.enquiry{display:grid;grid-template-columns:1fr 1.4fr;gap:40px 64px;padding:88px 0}
+.enquiry>div>p{margin-top:16px;max-width:32em}
+dl{margin-top:32px}dt{color:var(--soft);font-size:.95rem}dd{font-weight:600;font-size:1.1rem;margin-bottom:16px;overflow-wrap:anywhere}
+form{background:var(--panel);border-radius:14px;padding:clamp(20px,3.5vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:22px}
+form label{font-weight:600;display:block}form>:not(label:nth-child(-n+2)){grid-column:1/-1}
+form>.btn{justify-self:start}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:7px;min-height:48px;padding:11px 13px;border:1.5px solid #8fa6b3;border-radius:8px;background:#fff;color:var(--ink);font:400 1rem/1.4 Archivo,Arial,sans-serif}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:600;padding:0}
+.row{display:grid;grid-template-columns:1fr 170px;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.row label{display:flex;gap:11px;align-items:center;font-weight:450;min-height:44px}
+.row input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.row input[type=text]{margin:0}
+.error{color:#b3261e;font-weight:600}.error:not(:empty){margin-top:10px}
+#result .btn{margin:12px 12px 0 0}
+footer{background:var(--ink);color:#fff;padding:30px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+#tray{position:fixed;right:24px;bottom:24px;background:var(--orange);color:var(--ink);font-weight:650;padding:14px 20px;border-radius:8px;text-decoration:none;box-shadow:0 6px 20px #12252f40}
+[hidden]{display:none!important}
+
+@media(max-width:960px){
+ .shelf{grid-template-columns:1fr 1fr}.shelf article:nth-child(3){border-left:0}
+ .how ol{grid-template-columns:1fr 1fr}
+ .hero-text,.hospitals .wrap,.areas-in,.enquiry{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 40px)}
+ #gauge-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}#gauge-btns button{padding:0;justify-content:center;gap:5px;font-size:.88rem}#gauge-btns button::before{width:11px;height:11px}
+ nav a:not(.btn){display:none}.brand-sub{display:block;font-size:.9rem}
+ /* crop to the barrel and hub so the syringe stays large */
+ #syringe{width:760px;max-width:none;margin-left:calc(100vw - 748px)}
+ .shelf{grid-template-columns:1fr}
+ .shelf article{display:grid;grid-template-columns:118px 1fr}.shelf article+article{border-left:0;border-top:1px solid var(--line)}
+ .shelf svg{height:100%;padding:16px 8px;border-bottom:0;border-right:5px solid var(--deep)}
+ .shelf article>div{padding:20px 18px 22px}
+ .how ol{grid-template-columns:1fr}form{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr 118px}
+ .products,.how,.enquiry{padding:60px 0}.hospitals,.areas{padding:56px 0}
+ #tray{left:20px;right:20px;bottom:16px;text-align:center}
+}
+@media(prefers-reduced-motion:no-preference){
+ .plunger{animation:push 1.3s cubic-bezier(.3,.7,.2,1) both}
+ #syringe .fluid{transform-origin:870px 0;animation:squeeze 1.3s cubic-bezier(.3,.7,.2,1) both}
+ @keyframes push{from{transform:translateX(-190px)}}
+ @keyframes squeeze{from{transform:scaleX(1.674)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
