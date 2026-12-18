@@ -16,6 +16,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <p class="mock">Design mockup. The company name, contact details and product sizes are placeholders.</p>
 
+<div class="field">
 <header class="top wrap">
   <a class="brand" href="#main"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" class="b1"/><path d="M14 6v16M6 14h16" class="b2"/></svg><span>YourBrand <span class="brand-sub">Medical Supplies</span></span></a>
   <nav aria-label="Main">
@@ -26,8 +27,7 @@
   </nav>
 </header>
 
-<main id="main">
-<section class="hero">
+<section class="hero" id="main">
   <div class="wrap hero-text">
     <h1>The supplies a hospital uses up every day.</h1>
     <div>
@@ -41,26 +41,30 @@
       <g class="plunger">
         <rect x="20" y="40" width="16" height="110" rx="5" class="plastic"/>
         <rect x="36" y="78" width="520" height="34" class="rod"/>
-        <path d="M36 95h520" class="rodline"/>
+        <path d="M36 98h520v13H36z" class="shade"/>
         <path d="M548 56h26l14 39-14 39h-26z" class="rubber"/>
       </g>
       <rect class="fluid" x="588" y="55" width="282" height="80"/>
       <rect x="306" y="10" width="16" height="170" rx="5" class="plastic"/>
       <path d="M322 52h540q12 0 12 12v62q0 12-12 12H322z" class="barrel"/>
       <g id="ticks"></g>
-      <path d="M874 80h30v30h-30z" class="plastic"/>
+      <path d="M324 60h536v9H324z" class="shine"/><path d="M324 118h546v8q0 10-10 10H324z" class="shade"/>
+      <path d="M874 80h30v30h-30z" class="plastic"/><path d="M874 100h30v10h-30z" class="shade"/>
       <path d="M900 68h34l40 18v18l-40 18h-34z" class="hub"/>
+      <path d="M900 102h74v2l-40 18h-34z" class="shade"/><path d="M900 72h33l34 15h-67z" class="shine"/>
       <path d="M910 72v46M920 72v46M930 72v46" class="hubline"/>
       <path id="needle" d="M974 95H1184" class="needle"/>
     </svg>
   </div>
 
   <div class="wrap gauges">
-    <p id="gauge-text" aria-live="polite"><strong>23G</strong> blue hub, 0.6 mm needle</p>
+    <p id="gauge-text" aria-live="polite"><strong>25G</strong> orange hub, 0.5 mm needle</p>
     <div id="gauge-btns" role="group" aria-label="Needle gauge"></div>
   </div>
 </section>
+</div>
 
+<main>
 <section id="products" class="wrap products">
   <h2>What we supply</h2>
   <p class="lead">Add what you need to an enquiry, then set the quantities at the bottom of the page.</p>

@@ -1,5 +1,5 @@
 /* Colours follow the needle-hub colour code used on real syringes. --hub changes with the selected gauge. */
-:root{--bg:#f3f6f8;--panel:#fff;--ink:#12252f;--soft:#4b616d;--line:#c9d5dc;--blue:#0b5fa8;--blue-d:#084a84;--orange:#e8732a;--fluid:#cfe6f5;--deep:#0d3048;--hub:#1673c4}
+:root{--bg:#fff;--panel:#fff;--ink:#12252f;--soft:#4b616d;--line:#c9d5dc;--blue:#0b5fa8;--blue-d:#084a84;--orange:#e8732a;--fluid:#cfe6f5;--deep:#0d3048;--hub:#e8732a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,Arial,sans-serif;overflow-x:hidden}
@@ -39,13 +39,25 @@ nav a:not(.btn){text-decoration:none;padding:8px 0}nav a:not(.btn):hover{text-de
 .hub{fill:var(--hub);transition:fill .25s}.hub2{fill:var(--orange)}
 .hubline{stroke:#ffffff80;stroke-width:2}
 .needle{stroke:#70838e;stroke-width:6;transition:stroke-width .25s}.needle.thin{stroke-width:2.5}
-#syringe .barrel{fill:#ffffff1f}
-#syringe text{font:600 17px Archivo,Arial,sans-serif;fill:var(--ink);text-anchor:middle}
+/* Hero: one blue field carrying the header and the syringe */
+.field{background:var(--blue);color:#fff}
+.field .brand-sub{color:#dcecf9}.field .b1{fill:#fff}.field .b2{stroke:var(--blue)}
+.field .btn{background:#fff;color:var(--blue-d)}.field .btn:hover{background:#dcecf9}
+.field :focus-visible{outline-color:#fff}
+#syringe .barrel{fill:#ffffff1f;stroke:#fff;stroke-width:3}
+#syringe .tick{stroke:#fff}#syringe .fluid{fill:#7cc4f5}
+#syringe .plastic{stroke:none;fill:#f4f9fd}#syringe .rod{stroke:none;fill:#cfe0ee}
+#syringe .needle{stroke:#dbe6ee}
+#syringe .tick.dark{stroke:var(--ink)}#syringe .hub{stroke:#fff;stroke-width:2}
+.shade{fill:#0a2c4a40}.shine{fill:#ffffff73}
+#syringe text{font:600 17px Archivo,Arial,sans-serif;fill:#fff;text-anchor:middle}
+#syringe text.dark{fill:var(--ink)}
 .gauges{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap}
 #gauge-btns{display:flex;flex-wrap:wrap;gap:8px}
 #gauge-btns button{display:flex;align-items:center;gap:8px;min-height:44px;background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:0 13px;font:600 .95rem Archivo,Arial,sans-serif;color:var(--ink);cursor:pointer}
 #gauge-btns button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
-#gauge-btns button:hover{border-color:var(--soft)}#gauge-btns [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#gauge-btns button:hover{border-color:var(--soft)}#gauge-btns [aria-pressed=true]{border-color:#fff;background:var(--ink);color:#fff}
+#gauge-btns [aria-pressed=true]::before{box-shadow:0 0 0 2px #fff}
 
 .products{padding:72px 0 88px}
 .lead{margin-top:12px;color:var(--soft);max-width:40em}
@@ -71,21 +83,22 @@ nav a:not(.btn){text-decoration:none;padding:8px 0}nav a:not(.btn):hover{text-de
 .how h3::before{content:counter(s) ". "}
 .how li p{margin-top:8px;color:var(--soft)}
 
-.areas{background:#dfeaf1;padding:72px 0}
+.areas{background:#f59a4c;padding:72px 0}
 .areas-in{display:grid;grid-template-columns:1fr 1.15fr;gap:32px 64px;align-items:center}
 .areas p{margin-top:16px;font-size:1.1rem;max-width:30em}
-.areas svg{width:100%}.route{fill:none;stroke:var(--blue);stroke-width:5}
-.stop{fill:#fff;stroke:var(--blue);stroke-width:6}
+.areas svg{width:100%}.route{fill:none;stroke:var(--ink);stroke-width:5}
+.stop{fill:#fff;stroke:var(--ink);stroke-width:6}
 .areas text{font:650 25px Archivo,Arial,sans-serif;fill:var(--ink)}
 
-.enquiry{display:grid;grid-template-columns:1fr 1.4fr;gap:40px 64px;padding:88px 0}
+.enquiry{position:relative;display:grid;grid-template-columns:1fr 1.4fr;gap:40px 64px;padding:88px 0}
 .enquiry>div>p{margin-top:16px;max-width:32em}
 dl{margin-top:32px}dt{color:var(--soft);font-size:.95rem}dd{font-weight:600;font-size:1.1rem;margin-bottom:16px;overflow-wrap:anywhere}
-form{background:var(--panel);border-radius:14px;padding:clamp(20px,3.5vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:22px}
+form{background:#e6eef3;border-radius:14px;padding:clamp(20px,3.5vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:22px}
 form label{font-weight:600;display:block}form>:not(label:nth-child(-n+2)){grid-column:1/-1}
 form>.btn{justify-self:start}
 input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:7px;min-height:48px;padding:11px 13px;border:1.5px solid #8fa6b3;border-radius:8px;background:#fff;color:var(--ink);font:400 1rem/1.4 Archivo,Arial,sans-serif}
 fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:600;padding:0}
+form .row{border-color:#b4c5ce}
 .row{display:grid;grid-template-columns:1fr 170px;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
 .row label{display:flex;gap:11px;align-items:center;font-weight:450;min-height:44px}
 .row input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue);flex:none}

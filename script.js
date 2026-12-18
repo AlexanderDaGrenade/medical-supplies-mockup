@@ -5,8 +5,8 @@ let ticks = '';
 for (let i = 0; i <= 50; i++) {
   const x = 862 - i * 10;
   const len = i % 5 ? 14 : 28;
-  ticks += `<path class="tick" d="M${x} 52v${len}"/>`;
-  if (i % 10 === 0 && i) ticks += `<text x="${x}" y="102">${i / 5}</text>`;
+  ticks += `<path class="tick${x > 588 ? ' dark' : ''}" d="M${x} 52v${len}"/>`;
+  if (i % 10 === 0 && i) ticks += `<text class="${i === 30 ? '' : 'dark'}" x="${x}" y="102">${i / 5}</text>`;
 }
 $('#ticks').innerHTML = ticks;
 
@@ -23,7 +23,7 @@ gauges.forEach(([g, name, colour, mm]) => {
   b.type = 'button';
   b.textContent = g;
   b.style.setProperty('--c', colour);
-  b.setAttribute('aria-pressed', g === '23G');
+  b.setAttribute('aria-pressed', g === '25G');
   b.onclick = () => {
     document.querySelectorAll('#gauge-btns button').forEach((o) => o.setAttribute('aria-pressed', o === b));
     $('#syringe').style.setProperty('--hub', colour);
